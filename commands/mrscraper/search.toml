@@ -1,8 +1,8 @@
-description = "Search Google with MrScraper webSearch and list the most relevant results."
+description = "Search the web with MrScraper webSearch and list the most relevant results."
 prompt = """
-Use the mrscraper-serp skill. Search Google with the MrScraper `webSearch` tool, with `raw` set to false and `format` set to "json".
+Use the mrscraper-serp skill. Search the web with the MrScraper `webSearch` tool. Pass the query in `query`, and set `country` to a two-letter country code only when the user asks for results from one country.
 
 Query: {{args}}
 
-List the organic results from `data.data.organic` with rank, title, link, and description. Do not fetch result pages unless the user asks; offer `/mrscraper:fetch` for a result they want to read.
+List the results from `data.data` with rank, title, url, description, and source. Do not retrieve result pages unless the user asks; offer `/mrscraper:fetch` for a result they want to read.
 """
