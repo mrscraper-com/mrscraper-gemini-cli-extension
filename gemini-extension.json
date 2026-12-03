@@ -1,7 +1,7 @@
 {
   "name": "mrscraper",
-  "version": "0.1.0",
-  "description": "Retrieve web pages as HTML, Markdown, or screenshots, search Google, and check MrScraper account usage through the hosted MrScraper MCP server.",
+  "version": "0.2.0",
+  "description": "Retrieve web pages as HTML, Markdown, screenshots, brand data, or structured JSON, search the web, and check MrScraper account usage through the hosted MrScraper MCP server.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "mrscraper": {
