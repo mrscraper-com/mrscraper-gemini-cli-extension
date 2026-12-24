@@ -11,7 +11,7 @@ agent choose the right workflow and keep raw page content.
 - The hosted Streamable HTTP endpoint at `https://mcp.mrscraper.com/mcp`.
 - OAuth 2.1 sign-in through Gemini CLI's MCP client, with dynamic client
   registration. This repository stores no credentials.
-- Skills: `mrscraper`, `mrscraper-fetch`, and `mrscraper-serp`.
+- Skills: `mrscraper`, `mrscraper-fetch`, and `mrscraper-web-search`.
 - Commands: `/mrscraper:fetch`, `/mrscraper:search`, and `/mrscraper:status`.
 - `GEMINI.md` context that routes known URLs to the page tools and
   open-ended questions to `webSearch`.
@@ -61,7 +61,7 @@ into the chat.
 | `getScreenshot` | Capture a base64 PNG screenshot of the full page, the first viewport, or a custom viewport. Browser rendering is always enabled. |
 | `scrapeBrand` | Extract a website's colors, typography, logos, and social links as JSON. |
 | `scrapeJson` | Extract structured JSON from a page using a natural-language prompt. |
-| `webSearch` | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
+| `webSearch` | Search the web and return titles, URLs, descriptions, and sources. |
 
 The OAuth scopes are `scrape:read` (the six scraping and search tools) and
 `account:read` (`status`). If `/mcp list` shows other tools, restart Gemini
@@ -122,8 +122,8 @@ committed.
 
 ## Data and permissions
 
-The extension sends MCP tool inputs, including target URLs, search queries,
-and any cookies you supply, to MrScraper's hosted service. Page responses and tool results are then
+The extension sends MCP tool inputs, including target URLs and search queries,
+to MrScraper's hosted service. Page responses and tool results are then
 available to the agent for the requested task. Use it only with public or
 otherwise authorized content, and follow the target site's requirements.
 
@@ -151,7 +151,7 @@ gemini extensions uninstall mrscraper
 gemini-extension.json   manifest and MCP server
 GEMINI.md               context loaded into every session
 commands/mrscraper/     /mrscraper:fetch, /mrscraper:search, /mrscraper:status
-skills/                 mrscraper, mrscraper-fetch, mrscraper-serp
+skills/                 mrscraper, mrscraper-fetch, mrscraper-web-search
 ```
 
 Validate and test a local checkout:
@@ -161,7 +161,7 @@ gemini extensions validate .
 gemini extensions link .
 ```
 
-The skills are copied unchanged from the canonical MrScraper MCP skills. The
+The skills are the same as in the MrScraper Antigravity plugin. The
 [Gemini CLI extension gallery](https://geminicli.com/extensions) indexes this
 repository through its `gemini-cli-extension` topic. Record user-visible
 changes in [CHANGELOG.md](CHANGELOG.md).

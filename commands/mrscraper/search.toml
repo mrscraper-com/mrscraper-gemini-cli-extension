@@ -1,6 +1,6 @@
 description = "Search the web with MrScraper webSearch and list the most relevant results."
 prompt = """
-Use the mrscraper-serp skill. Search the web with the MrScraper `webSearch` tool. Pass the query in `query`, and set `country` to a two-letter country code only when the user asks for results from one country.
+Use the mrscraper-web-search skill. Search the web with the MrScraper `webSearch` tool. Pass the query in `query`, and set `country` to a two-letter country code only when the user asks for results from one country.
 
 Query: {{args}}
 

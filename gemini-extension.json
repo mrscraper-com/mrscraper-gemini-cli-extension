@@ -5,7 +5,8 @@
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "mrscraper": {
-      "httpUrl": "https://mcp.mrscraper.com/mcp",
+      "type": "http",
+      "url": "https://mcp.mrscraper.com/mcp",
       "timeout": 600000
     }
   }

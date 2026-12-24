@@ -13,7 +13,7 @@ web through MrScraper's hosted service at `https://mcp.mrscraper.com/mcp`.
 | `getScreenshot` | Capture a base64 PNG screenshot of the full page, the first viewport, or a custom viewport. Browser rendering is always enabled. |
 | `scrapeBrand` | Extract a website's colors, typography, logos, and social links as JSON. |
 | `scrapeJson` | Extract structured JSON from a page using a natural-language prompt. |
-| `webSearch` | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
+| `webSearch` | Search the web and return titles, URLs, descriptions, and sources. |
 
 ## Routing
 
@@ -24,10 +24,10 @@ web through MrScraper's hosted service at `https://mcp.mrscraper.com/mcp`.
   `scrapeBrand` for a site's colors, typography, logos, and social links.
   Start with the URL alone, then load the `mrscraper-fetch` skill for inputs
   such as `browserRendering`, `waitForSelector`, `geoCode`, `maxAge`,
-  `maxRetries`, `tokenCap`, and `cookies`.
+  `maxRetries`, and `tokenCap`.
 - No URL yet: call `webSearch` with `query`, and `country` only when results
-  must come from one country. Results are a ranked list in `data.data`. Load
-  the `mrscraper-serp` skill.
+  must come from one country. Results are a list in `data.data`. Load the
+  `mrscraper-web-search` skill.
 - Plan or token questions, or before a large batch: call `status`.
 
 Every tool returns `status_code`, `data`, and `headers`, plus `error` and the
@@ -47,6 +47,6 @@ tell the user to run `/mcp auth mrscraper`. If a tool returns
 `scrape:read` and `account:read`. Never ask the user to paste API keys or
 tokens into the chat.
 
-Use MrScraper only with public or otherwise authorized content. Send `cookies`
-only when the user supplies their own for a site they may access; never sign
-in to a site or ask for a password.
+Use MrScraper only with public pages the user is allowed to read. Never send
+cookies, passwords, or other credentials for a target site. When a page
+requires signing in or the site refuses the request, tell the user and stop.

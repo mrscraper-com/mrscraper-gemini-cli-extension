@@ -1,14 +1,14 @@
 ---
 name: mrscraper
 description: |
-  Connect, authenticate, route, and troubleshoot MrScraper MCP, and check account usage with the status tool. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-serp for query-first discovery through web search.
+  Connect, authenticate, route, and troubleshoot MrScraper MCP, and check account usage with the status tool. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-web-search for query-first discovery through web search.
 ---
 
 # MrScraper MCP
 
 Use this skill for connection and authentication checks, tool selection, shared
 response handling, account status, and troubleshooting. Load the focused fetch
-or SERP skill for page retrieval and web search.
+or web-search skill for page retrieval and web search.
 
 MrScraper MCP has six scraping and search tools, plus account status:
 
@@ -20,7 +20,7 @@ MrScraper MCP has six scraping and search tools, plus account status:
 | getScreenshot | Capture a base64 PNG screenshot of the full page, the first viewport, or a custom viewport. Browser rendering is always enabled. |
 | scrapeBrand | Extract a website's colors, typography, logos, and social links as JSON. |
 | scrapeJson | Extract structured JSON from a page using a natural-language prompt. |
-| webSearch | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
+| webSearch | Search the web and return titles, URLs, descriptions, and sources. |
 
 ## Step 1 — Verify or Connect MrScraper MCP
 
@@ -33,16 +33,12 @@ The client may display server-qualified names. Match the provider and
 unqualified tool name; do not assume a fixed namespace.
 
 If the tools are already available, use the existing connection. If they are
-missing, ask the user to enable the existing MrScraper connection or configure
-the managed Streamable HTTP endpoint:
-
-    https://mcp.mrscraper.com/mcp
-
-A self-managed deployment may expose the same tools over Streamable HTTP or
-stdio. Connection setup belongs to the MCP client. After setup or reconnection,
-list the available tools and confirm all seven names before claiming the
-integration is ready. If the client lists other tools, start a new session or
-reconnect so it loads the current tools.
+missing, ask the user to enable or reconnect the MrScraper connection that this
+plugin adds. A self-managed deployment may expose the same tools over
+Streamable HTTP or stdio. Connection setup belongs to the MCP client. After
+setup or reconnection, list the available tools and confirm all seven names
+before claiming the integration is ready. If the client lists other tools,
+start a new session or reconnect so it loads the current tools.
 
 ## Step 2 — Authenticate
 
@@ -76,11 +72,11 @@ MrScraper. If it fails, report the error and do not claim setup is complete.
 
 | User outcome | MCP tool or skill |
 | --- | --- |
-| Read, summarize, or preserve a known public page | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeMarkdown, or scrapeHtml when the page structure matters |
-| Capture what a page looks like | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with getScreenshot, or scrapeHtml with a screenshot when the HTML is needed too |
-| Extract specific fields from a page as JSON | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeJson, or local extraction from retrieved content |
-| Get a website's colors, typography, logos, and social links | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeBrand |
-| Discover relevant pages from a web search query | [mrscraper-serp](../mrscraper-serp/SKILL.md) with webSearch, then retrieve selected pages |
+| Read, summarize, or preserve a known public page | mrscraper-fetch with scrapeMarkdown, or scrapeHtml when the page structure matters |
+| Capture what a page looks like | mrscraper-fetch with getScreenshot, or scrapeHtml with a screenshot when the HTML is needed too |
+| Extract specific fields from a page as JSON | mrscraper-fetch with scrapeJson, or local extraction from retrieved content |
+| Get a website's colors, typography, logos, and social links | mrscraper-fetch with scrapeBrand |
+| Discover relevant pages from a web search query | mrscraper-web-search with webSearch, then retrieve selected pages |
 | Check the plan, token usage, or remaining tokens | status |
 
 ### Retrieve first, extract locally
@@ -109,8 +105,7 @@ For discovery-first work, call webSearch, select relevant URLs, and retrieve
 the pages whose content will inform the answer.
 
 MrScraper MCP does not create AI scrapers, rerun saved scrapers, or list stored
-results. Point the user to the MrScraper dashboard at https://app.mrscraper.com
-for those.
+results. Point the user to the MrScraper dashboard for those.
 
 ## Step 4 — Handle Output and Artifacts
 
@@ -152,7 +147,7 @@ Call status with an empty object:
     {}
 
 data is the raw account status response, without summaries or calculated
-fields. Account details are in data.data, including tokenLimit, tokenUsage,
+fields. Account details are in data["data"], including tokenLimit, tokenUsage,
 subscriptionItem, and scraperAllowance:
 
     {
@@ -189,13 +184,14 @@ account usage, not the progress of a request.
 - 403 insufficient_scope: reauthorize so the client requests scrape:read for
   scraping and search, or account:read for status.
 - Input-contract error: inspect the tool schema and omit inputs that do not
-  apply. mrscraper-fetch lists the inputs of each page tool, and webSearch
-  takes query, country, and numResults. If the client's schemas show other
-  inputs, start a new session or reconnect so it loads the current tools.
+  apply. mrscraper-fetch lists the inputs to use for each page tool, and
+  webSearch takes query, country, and numResults. If the client's schemas
+  lack one of those inputs, start a new session or reconnect so it loads the
+  current tools.
 - Page incomplete or missing dynamic content: load mrscraper-fetch and revise
   page-loading inputs deliberately.
-- Search results weak: load mrscraper-serp and refine the query, country, or
-  number of results.
+- Search results weak: load mrscraper-web-search and refine the query,
+  country, or number of results.
 
 ## Limits
 
