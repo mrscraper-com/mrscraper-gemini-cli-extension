@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  GEMINI_CLI_VERSION: 0.63.0
+  GEMINI_CLI_VERSION: 0.74.1
 
 jobs:
   validate:
@@ -38,7 +38,7 @@ jobs:
           manifest = json.load(open("gemini-extension.json", encoding="utf-8"))
           assert manifest["name"] == "mrscraper", manifest["name"]
           server = manifest["mcpServers"]["mrscraper"]
-          assert server["httpUrl"] == "https://mcp.mrscraper.com/mcp", server
+          assert (server["type"], server["url"]) == ("http", "https://mcp.mrscraper.com/mcp"), server
           assert "headers" not in server, "the extension must not ship credentials"
           for path in sorted(glob.glob("commands/**/*.toml", recursive=True)):
               command = tomllib.load(open(path, "rb"))
@@ -53,7 +53,7 @@ jobs:
         run: |
           printf 'y\n' | gemini extensions install . --consent --skip-settings
           gemini extensions list 2>&1 | tee "$RUNNER_TEMP/list.txt"
-          for expected in "mrscraper (" "GEMINI.md" "mrscraper-fetch:" "mrscraper-serp:" "mrscraper:"; do
+          for expected in "mrscraper (" "GEMINI.md" "mrscraper-fetch:" "mrscraper-web-search:" "mrscraper:"; do
             grep -qF "$expected" "$RUNNER_TEMP/list.txt" || { echo "::error::missing $expected"; exit 1; }
           done
           gemini mcp list 2>&1 | tee "$RUNNER_TEMP/mcp.txt"

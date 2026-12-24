@@ -1,4 +1,4 @@
-description = "Show MrScraper subscription status, token usage, and remaining tokens."
+description = "Show MrScraper plan, token usage, and remaining tokens."
 prompt = """
-Call the MrScraper `status` tool and report the subscription status, token usage, token limit, remaining tokens, usage percentage, and renewal date. If the tool reports an authentication error, tell the user to run `/mcp auth mrscraper`.
+Call the MrScraper `status` tool with no arguments. Its `data` is the raw account status response; account details are in `data.data`. Report the plan from `subscriptionItem.name`, `tokenUsage`, `tokenLimit`, and the remaining tokens from `scraperAllowance.remaining` when they are present. Do not repeat account identity or billing identifiers unless the user asks. If the tool reports an authentication error, tell the user to run `/mcp auth mrscraper`.
 """
